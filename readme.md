@@ -9,7 +9,7 @@ Lock any text or bytes with a password. The result is made only of Korean syllab
 - Output is 100% Hangul syllables (base 11172, about 13.3 bits per character)
 - A fresh random salt per message: the same text and password lock differently every time
 - A wrong password or a changed ciphertext fails with a clear error and reveals nothing
-- Quantum-safe with a 20-syllable random password: 128-bit security remains even against a quantum computer
+- With a random 20-syllable password, even a quantum computer would need about 10,000,000,000,000,000,000,000 years to break it
 - No dependencies: uses the Web Crypto built into browsers and Node.js 20+
 
 ## Installation
@@ -66,17 +66,21 @@ The version syllable `한` pins this layout. It will not change: ciphertexts wri
 
 ## Security
 
-**With a random 20-syllable password, hanLock is safe against both classical and quantum computers.**
+**With a random 20-syllable password, a quantum computer would need about 10 sextillion years (10^22) to break hanLock. That is roughly 780 billion times the age of the universe.**
+
+That figure assumes a quantum computer far beyond anything that exists: one billion guesses per second, with no errors.
 
 - Quantum computers break public-key cryptography such as RSA and elliptic curves. hanLock uses none of it: only AES-256, SHA-256 and HMAC.
 - The only known quantum attack on these is Grover's algorithm, which halves the effective strength. A 20-syllable random password (268 bits) fills the whole 256-bit key, so 128 bits remain. That is the level the industry treats as secure for the long term, and it is far beyond what all the computers on Earth could search in the age of the universe.
 - A 10-syllable random password (134 bits) is already out of reach for every classical computer.
 - Each guess costs 600,000 PBKDF2 iterations, and every message has its own salt, so nothing can be precomputed.
 
-| Random password | Against classical computers | Against quantum computers |
+| Random password | Time to break with a quantum computer | Strength left (classical / quantum) |
 | --- | --- | --- |
-| 10 Hangul syllables | 134 bits | 67 bits |
-| 20 Hangul syllables | 256 bits | 128 bits |
+| 10 Hangul syllables | about 4,700 years | 134 bits / 67 bits |
+| 20 Hangul syllables | about 10,000,000,000,000,000,000,000 years | 256 bits / 128 bits |
+
+A classical supercomputer making a trillion guesses per second would need about 700,000,000,000,000,000,000 years for the 10-syllable password.
 
 Two things to keep in mind:
 
