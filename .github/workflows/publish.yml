@@ -21,4 +21,4 @@ jobs:
       # trusted publishing needs npm 11.5.1 or newer
       - run: npm install -g npm@latest
       - run: npm ci
-      - run: npm publish --loglevel verbose
+      - run: npm publish
