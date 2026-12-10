@@ -1,33 +1,43 @@
 {
   "name": "hanlock",
-  "version": "1.0.1",
-  "description": "A Korean syllable-based secure encoding system using password-dependent table mutation.",
+  "version": "1.1.0",
+  "description": "Password encryption with Hangul output: PBKDF2, an AES-256 keystream over base-11172 Korean syllables, and an HMAC check.",
   "main": "dist/hanLock.js",
   "types": "dist/hanLock.d.ts",
   "scripts": {
     "build": "tsc",
-    "test": "jest"
+    "test": "jest",
+    "prepublishOnly": "tsc && jest"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/zo-sol/hanLock.git"
+    "url": "https://github.com/IQCoreTeam/hanLock.git"
   },
   "keywords": [
     "hangul",
-    "encoding",
     "korean",
     "password",
+    "encryption",
+    "aes",
+    "pbkdf2",
     "base11172",
-    "secure",
-    "crypto-like",
-    "custom-encoding"
+    "encoding"
   ],
   "author": "Zo(Sumin Kim)",
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.4.0",
+    "@types/jest": "^29.0.0",
+    "@types/node": "^26.6.11",
     "jest": "^29.0.0",
     "ts-jest": "^29.0.0",
-    "@types/jest": "^29.0.0"
+    "typescript": "^5.4.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "readme.md"
+  ],
+  "engines": {
+    "node": ">=20"
   }
 }
