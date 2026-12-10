@@ -1,6 +1,6 @@
 {
   "name": "hanlock",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Password encryption with Hangul output: PBKDF2, an AES-256 keystream over base-11172 Korean syllables, and an HMAC check.",
   "main": "dist/hanLock.js",
   "types": "dist/hanLock.d.ts",

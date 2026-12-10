@@ -36,6 +36,7 @@ const text = await decrypt(locked, password);   // 'gm. on-chain forever.'
 | `decrypt(hangul, password)` | Unlocks to a string. Throws on a wrong password. |
 | `decryptBytes(hangul, password)` | Unlocks to a `Uint8Array`. |
 | `generatePassword(length)` | Random Hangul password of `length` syllables. |
+| `encryptedLength(byteLength)` | Characters `encrypt` will return for that many bytes. |
 
 Any password works, in any language. Every character counts.
 
@@ -82,7 +83,9 @@ That figure assumes a quantum computer far beyond anything that exists: one bill
 
 A classical supercomputer making a trillion guesses per second would need about 700,000,000,000,000,000,000 years for the 10-syllable password.
 
-Two things to keep in mind:
+**hanLock is new.** The numbers above come from its design, not from years of attacks survived. Until it has been in use for a long time, do not lock seed phrases, private keys, or anything you cannot afford to leak, especially on a public blockchain where the ciphertext stays forever.
+
+Two more things to keep in mind:
 
 - The password is the key. Use `generatePassword`, not a phrase someone could guess. There is no recovery: a lost password means lost data.
 - The design uses standard, widely reviewed primitives. This implementation has not had an independent audit yet.

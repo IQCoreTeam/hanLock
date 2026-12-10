@@ -160,6 +160,12 @@ async function tagOf(mac: CryptoKey, authenticated: string): Promise<string> {
     return digitsToHangul(bytesToDigits(full.subarray(0, TAG_BYTES)));
 }
 
+// Characters `encrypt` returns for `byteLength` bytes of data, for quoting a
+// size before encrypting. Each one is 3 bytes in UTF-8.
+export function encryptedLength(byteLength: number): number {
+    return 1 + SALT_CHARS + (Math.floor(byteLength / BLOCK) + 1) * 3 + TAG_CHARS;
+}
+
 export async function encrypt(data: string | Uint8Array, password: string): Promise<string> {
     const plain = typeof data === 'string' ? utf8(data) : data;
     const pad = BLOCK - (plain.length % BLOCK);

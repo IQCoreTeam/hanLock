@@ -1,6 +1,6 @@
 import {
     encodeWithPassword, decodeWithPassword,
-    encrypt, decrypt, decryptBytes, generatePassword,
+    encrypt, decrypt, decryptBytes, generatePassword, encryptedLength,
 } from '../src/hanLock';
 
 const password = '달빛고양이춤추는바다별';
@@ -93,6 +93,12 @@ describe('encrypt / decrypt', () => {
         const big = 'data:video/mp4;base64,' + 'QUJD'.repeat(262_144);
         expect(await decrypt(await encrypt(big, password), password)).toBe(big);
     });
+});
+
+test('encryptedLength matches what encrypt returns', async () => {
+    for (const n of [0, 1, 4, 5, 6, 99, 100, 1234]) {
+        expect((await encrypt('a'.repeat(n), password)).length).toBe(encryptedLength(n));
+    }
 });
 
 test('generatePassword returns the requested number of Hangul syllables', () => {
