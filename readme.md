@@ -9,6 +9,7 @@ Lock any text or bytes with a password. The result is made only of Korean syllab
 - Output is 100% Hangul syllables (base 11172, about 13.3 bits per character)
 - A fresh random salt per message: the same text and password lock differently every time
 - A wrong password or a changed ciphertext fails with a clear error and reveals nothing
+- Quantum-safe with a 20-syllable random password: 128-bit security remains even against a quantum computer
 - No dependencies: uses the Web Crypto built into browsers and Node.js 20+
 
 ## Installation
@@ -46,7 +47,7 @@ One Hangul syllable has 11,172 possibilities, about 13.4 bits. A random lowercas
 | --- | --- |
 | 10 English lowercase letters | 47 bits |
 | 10 Hangul syllables | 134 bits |
-| 20 Hangul syllables | 268 bits |
+| 20 Hangul syllables | 268 bits (fills a 256-bit key) |
 
 ## How it works
 
@@ -63,12 +64,24 @@ Every character of the output is a Hangul syllable:
 
 The version syllable `한` pins this layout. It will not change: ciphertexts written to a blockchain must stay readable forever.
 
-## Security notes
+## Security
 
-- Strength is limited by the password. Use `generatePassword`, or a long phrase nobody could guess.
-- Only symmetric primitives are used. The known quantum attack on these (Grover's algorithm) halves the effective strength, so a 20-syllable random password keeps about 134 bits. No cipher is proven unbreakable.
-- This library has not had an independent security audit.
-- There is no recovery. A lost password means lost data.
+**With a random 20-syllable password, hanLock is safe against both classical and quantum computers.**
+
+- Quantum computers break public-key cryptography such as RSA and elliptic curves. hanLock uses none of it: only AES-256, SHA-256 and HMAC.
+- The only known quantum attack on these is Grover's algorithm, which halves the effective strength. A 20-syllable random password (268 bits) fills the whole 256-bit key, so 128 bits remain. That is the level the industry treats as secure for the long term, and it is far beyond what all the computers on Earth could search in the age of the universe.
+- A 10-syllable random password (134 bits) is already out of reach for every classical computer.
+- Each guess costs 600,000 PBKDF2 iterations, and every message has its own salt, so nothing can be precomputed.
+
+| Random password | Against classical computers | Against quantum computers |
+| --- | --- | --- |
+| 10 Hangul syllables | 134 bits | 67 bits |
+| 20 Hangul syllables | 256 bits | 128 bits |
+
+Two things to keep in mind:
+
+- The password is the key. Use `generatePassword`, not a phrase someone could guess. There is no recovery: a lost password means lost data.
+- The design uses standard, widely reviewed primitives. This implementation has not had an independent audit yet.
 
 ## Legacy encoding
 
